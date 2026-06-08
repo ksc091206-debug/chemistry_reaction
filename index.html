@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>화학 반응의 양적 관계 시뮬레이터 (한계반응물)</title>
+  <!-- Google Fonts: BM Jua & Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <h1 class="brand-title">배달의 화학</h1>
+      <p class="brand-subtitle">양적 관계와 한계반응물 시뮬레이터</p>
+      <div class="formula-card">
+        <span class="formula-reactant">2H₂</span>
+        <span class="formula-operator">+</span>
+        <span class="formula-reactant">O₂</span>
+        <span class="formula-arrow">→</span>
+        <span class="formula-product">2H₂O</span>
+      </div>
+    </header>
+
+    <!-- 미션 보드 -->
+    <section class="mission-container card-shadow-2">
+      <div class="mission-header">
+        <span class="badge badge-mint">오늘의 미션</span>
+        <button id="btn-new-mission" class="btn btn-neutral btn-sm">새 미션</button>
+      </div>
+      <h2 id="mission-text" class="mission-title">수소와 산소를 반응시켜 물 분자 4개를 만드세요!</h2>
+      <p id="mission-condition" class="mission-desc">단, 반응 완료 후 남는 반응물이 없어야 합니다 (완전 반응).</p>
+      <div id="mission-status" class="mission-status status-pending">미션 수행 대기 중...</div>
+    </section>
+
+    <!-- 메인 대시보드 2단 레이아웃 -->
+    <div class="dashboard-grid">
+      
+      <!-- 왼쪽: 시뮬레이션 제어 및 수치 보드 -->
+      <div class="control-panel">
+        <!-- 반응물 개수 제어 카드 -->
+        <div class="control-card card-shadow-1">
+          <h3 class="card-title">반응물 투입량 조절</h3>
+          
+          <div class="slider-group">
+            <div class="slider-header">
+              <span class="molecule-label h2-color">수소 (H₂)</span>
+              <span id="h2-val" class="molecule-counter">0 개</span>
+            </div>
+            <input type="range" id="slider-h2" min="0" max="12" value="4" class="range-slider">
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <span class="molecule-label o2-color">산소 (O₂)</span>
+              <span id="o2-val" class="molecule-counter">0 개</span>
+            </div>
+            <input type="range" id="slider-o2" min="0" max="8" value="2" class="range-slider">
+          </div>
+
+          <div class="button-row">
+            <button id="btn-react" class="btn btn-primary">반응 시작하기</button>
+            <button id="btn-reset" class="btn btn-neutral">초기화</button>
+          </div>
+        </div>
+
+        <!-- 양적 관계 표 카드 -->
+        <div class="table-card card-shadow-1">
+          <h3 class="card-title">양적 관계 분석표 (몰수 비)</h3>
+          <table class="reaction-table">
+            <thead>
+              <tr>
+                <th>구분</th>
+                <th class="h2-color">2H₂</th>
+                <th>+</th>
+                <th class="o2-color">O₂</th>
+                <th>→</th>
+                <th class="h2o-color">2H₂O</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-before">
+                <td class="row-label">반응 전</td>
+                <td id="table-before-h2">0</td>
+                <td></td>
+                <td id="table-before-o2">0</td>
+                <td></td>
+                <td id="table-before-h2o">0</td>
+              </tr>
+              <tr class="row-change">
+                <td class="row-label">변화량</td>
+                <td id="table-change-h2">0</td>
+                <td></td>
+                <td id="table-change-o2">0</td>
+                <td></td>
+                <td id="table-change-h2o">0</td>
+              </tr>
+              <tr class="row-after">
+                <td class="row-label">반응 후</td>
+                <td id="table-after-h2" class="after-val">0</td>
+                <td></td>
+                <td id="table-after-o2" class="after-val">0</td>
+                <td></td>
+                <td id="table-after-h2o" class="after-val">0</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="limiting-reactant-result" id="limiting-result">
+            한계 반응물: <span id="limiting-agent">-</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오른쪽: 분자 애니메이션 비주얼 라이저 -->
+      <div class="visualizer-panel card-shadow-2">
+        <h3 class="card-title">분자 실시간 변화 캔버스</h3>
+        <div class="canvas-container">
+          <div class="canvas-stage" id="canvas-stage">
+            <!-- 반응 전 분자들과 반응 후 분자들이 JS를 통해 여기에 생성됩니다 -->
+            <div class="stage-section section-left" id="stage-reactant-h2">
+              <h4 class="stage-section-title">H₂ 반응 대기</h4>
+              <div class="molecule-pool" id="pool-h2"></div>
+            </div>
+            
+            <div class="stage-section section-middle" id="stage-reaction-zone">
+              <div class="reaction-light" id="reaction-light"></div>
+              <span class="zone-label">반응 챔버</span>
+            </div>
+
+            <div class="stage-section section-right" id="stage-reactant-o2">
+              <h4 class="stage-section-title">O₂ 반응 대기</h4>
+              <div class="molecule-pool" id="pool-o2"></div>
+            </div>
+          </div>
+          
+          <!-- 반응 후 결과를 보여주는 오버레이 레이어 -->
+          <div class="canvas-stage-result" id="stage-result-layer" style="display: none;">
+            <div class="result-section">
+              <h4 class="stage-section-title">생성된 물 (H₂O)</h4>
+              <div class="molecule-pool" id="pool-h2o"></div>
+            </div>
+            <div class="result-section">
+              <h4 class="stage-section-title">남은 반응물</h4>
+              <div class="molecule-pool" id="pool-remnants"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

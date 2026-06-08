@@ -1,0 +1,577 @@
+/* Reset and Global Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  background-color: #0f131f; /* 배민 테마 + 미래지향적 심해 다크블루 */
+  color: #f8f9fa;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+/* Typography & Brand Slogans (BM Jua for Brand Display) */
+.brand-title {
+  font-family: 'Jua', sans-serif;
+  font-size: 3rem;
+  color: #2AC1BC; /* 배민 민트 */
+  text-shadow: 0px 4px 10px rgba(42, 193, 188, 0.25);
+  margin-bottom: 4px;
+}
+
+.brand-subtitle {
+  font-size: 1.1rem;
+  color: #868e96;
+  margin-bottom: 24px;
+  font-weight: 400;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+/* Formula Card */
+.formula-card {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #161f38;
+  border: 1px solid #2b3a60;
+  border-radius: 9999px;
+  padding: 10px 24px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15);
+  margin-top: 12px;
+}
+
+.formula-reactant {
+  color: #e3fafc;
+}
+.formula-operator {
+  color: #868e96;
+  margin: 0 12px;
+}
+.formula-arrow {
+  color: #2AC1BC;
+  margin: 0 16px;
+  font-weight: bold;
+}
+.formula-product {
+  color: #3bc9db;
+}
+
+/* Elevation & Card Shadows (Baemin Spec Level 1, 2) */
+.card-shadow-1 {
+  background-color: #161f38;
+  border: 1px solid #233153;
+  border-radius: 12px;
+  box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.card-shadow-2 {
+  background-color: #1c274c;
+  border: 1px solid #2b3a60;
+  border-radius: 16px;
+  box-shadow: 0px 4px 16px rgba(0, 0, 0, 0.16);
+}
+
+/* Mission Container */
+.mission-container {
+  padding: 24px;
+  margin-bottom: 32px;
+  border-left: 6px solid #2AC1BC;
+}
+
+.mission-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.badge-mint {
+  background-color: #2AC1BC;
+  color: #ffffff;
+}
+
+.mission-title {
+  font-family: 'Jua', sans-serif;
+  font-size: 1.5rem;
+  color: #ffffff;
+  margin-bottom: 6px;
+  word-break: keep-all;
+}
+
+.mission-desc {
+  font-size: 0.95rem;
+  color: #adb5bd;
+  margin-bottom: 16px;
+}
+
+.mission-status {
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.status-pending {
+  background-color: #2b3a60;
+  color: #adb5bd;
+}
+
+.status-success {
+  background-color: rgba(16, 185, 129, 0.15);
+  border: 1px solid #10b981;
+  color: #10b981;
+  animation: pulse-success 1.5s infinite ease-in-out;
+}
+
+.status-failed {
+  background-color: rgba(239, 68, 68, 0.15);
+  border: 1px solid #ef4444;
+  color: #ef4444;
+}
+
+/* Dashboard Grid Layout */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 900px) {
+  .dashboard-grid {
+    grid-template-columns: 450px 1fr;
+  }
+}
+
+/* Control Panel & Cards */
+.control-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.control-card, .table-card {
+  padding: 24px;
+}
+
+.card-title {
+  font-family: 'Jua', sans-serif;
+  font-size: 1.3rem;
+  color: #e2e8f0;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #233153;
+  padding-bottom: 10px;
+}
+
+/* Sliders */
+.slider-group {
+  margin-bottom: 20px;
+}
+
+.slider-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.molecule-label {
+  font-weight: 700;
+}
+
+.molecule-counter {
+  font-weight: 700;
+  background: #111827;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.h2-color {
+  color: #74c0fc;
+}
+
+.o2-color {
+  color: #ff8787;
+}
+
+.h2o-color {
+  color: #3bc9db;
+}
+
+.range-slider {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 4px;
+  background: #233153;
+  outline: none;
+  transition: background 0.3s;
+}
+
+.range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #2AC1BC;
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(42, 193, 188, 0.6);
+  transition: transform 0.1s;
+}
+
+.range-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* Buttons (Baemin Spec Primary & Ghost) */
+.button-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.btn {
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 14px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: none;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background-color: #2AC1BC;
+  color: #ffffff;
+  flex: 2;
+  box-shadow: 0px 4px 10px rgba(42, 193, 188, 0.3);
+}
+
+.btn-primary:hover {
+  background-color: #20A8A4;
+}
+
+.btn-neutral {
+  background-color: #2b3a60;
+  color: #e2e8f0;
+  flex: 1;
+}
+
+.btn-neutral:hover {
+  background-color: #374a7a;
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  border-radius: 6px;
+  flex: none;
+}
+
+/* Quantitative Relation Table */
+.reaction-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.reaction-table th {
+  padding: 12px 6px;
+  font-weight: 700;
+  border-bottom: 2px solid #2b3a60;
+  color: #adb5bd;
+}
+
+.reaction-table td {
+  padding: 12px 6px;
+  border-bottom: 1px solid #1c274c;
+}
+
+.row-label {
+  text-align: left;
+  font-weight: 500;
+  color: #868e96;
+}
+
+.row-change {
+  background-color: rgba(22, 31, 56, 0.5);
+  color: #f59e0b;
+}
+
+.after-val {
+  font-weight: 700;
+}
+
+.limiting-reactant-result {
+  text-align: center;
+  padding: 12px;
+  background-color: #10172a;
+  border-radius: 8px;
+  font-weight: 700;
+  border: 1px dashed #2b3a60;
+}
+
+#limiting-agent {
+  color: #ff8787;
+  text-decoration: underline;
+}
+
+/* Visualizer Panel & Molecule Stage */
+.visualizer-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+}
+
+.canvas-container {
+  flex: 1;
+  position: relative;
+  min-height: 400px;
+  background-color: #0b0e17;
+  border: 2px solid #2b3a60;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 16px;
+}
+
+.canvas-stage, .canvas-stage-result {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 80px 1fr;
+  padding: 16px;
+  z-index: 1;
+  transition: opacity 0.5s ease;
+}
+
+.canvas-stage-result {
+  grid-template-columns: 1fr 1fr;
+  background-color: rgba(11, 14, 23, 0.95);
+  z-index: 2;
+}
+
+.stage-section, .result-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  padding: 10px;
+}
+
+.section-left {
+  border-right: 1px dashed rgba(43, 58, 96, 0.5);
+}
+
+.section-right {
+  border-left: 1px dashed rgba(43, 58, 96, 0.5);
+}
+
+.section-middle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.stage-section-title {
+  font-family: 'Jua', sans-serif;
+  font-size: 1rem;
+  color: #adb5bd;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.molecule-pool {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: visible;
+}
+
+/* Reaction Zone */
+.reaction-light {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(42, 193, 188, 0.8) 0%, rgba(42, 193, 188, 0) 70%);
+  opacity: 0.2;
+  transition: transform 0.5s, opacity 0.5s;
+}
+
+.reaction-light.active {
+  animation: explode-light 1s forwards;
+}
+
+.zone-label {
+  font-size: 0.75rem;
+  color: #495057;
+  margin-top: 8px;
+  text-transform: uppercase;
+}
+
+/* Beautiful Molecules Styling */
+.molecule {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 1.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+  cursor: pointer;
+  filter: drop-shadow(0px 3px 6px rgba(0, 0, 0, 0.3));
+}
+
+.molecule.floating {
+  animation: float-around 6s infinite ease-in-out alternate;
+}
+
+/* Hydrogen: 2 small white/sky connected balls */
+.mol-h2 {
+  width: 44px;
+  height: 24px;
+}
+
+.mol-h2::before, .mol-h2::after {
+  content: '';
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ffffff 0%, #b2ebf2 100%);
+  border: 1px solid #80deea;
+}
+
+.mol-h2::after {
+  margin-left: -6px;
+}
+
+/* Oxygen: 2 larger red connected balls */
+.mol-o2 {
+  width: 58px;
+  height: 32px;
+}
+
+.mol-o2::before, .mol-o2::after {
+  content: '';
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ff8787 0%, #c92a2a 100%);
+  border: 1px solid #fa5252;
+}
+
+.mol-o2::after {
+  margin-left: -8px;
+}
+
+/* Water molecule: Bent structure. Red Oxygen at center, two Hydrogen ears. */
+.mol-h2o {
+  width: 50px;
+  height: 42px;
+  position: relative;
+}
+
+.mol-h2o-o {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ff8787 0%, #c92a2a 100%);
+  border: 1px solid #fa5252;
+  position: absolute;
+  top: 14px;
+  left: 12px;
+  z-index: 2;
+}
+
+.mol-h2o-h1, .mol-h2o-h2 {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ffffff 0%, #b2ebf2 100%);
+  border: 1px solid #80deea;
+  position: absolute;
+  z-index: 1;
+}
+
+.mol-h2o-h1 {
+  top: 2px;
+  left: 3px;
+}
+
+.mol-h2o-h2 {
+  top: 2px;
+  right: 3px;
+}
+
+/* Animations Keyframes */
+@keyframes float-around {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(10px, -15px) rotate(5deg);
+  }
+  100% {
+    transform: translate(-10px, 10px) rotate(-5deg);
+  }
+}
+
+@keyframes explode-light {
+  0% {
+    transform: scale(1);
+    opacity: 0.2;
+    background: radial-gradient(circle, rgba(42, 193, 188, 1) 0%, rgba(42, 193, 188, 0) 50%);
+  }
+  50% {
+    transform: scale(5);
+    opacity: 1;
+    background: radial-gradient(circle, rgba(255, 235, 59, 1) 0%, rgba(255, 152, 0, 0.8) 40%, rgba(42, 193, 188, 0) 80%);
+  }
+  100% {
+    transform: scale(6);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-success {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
